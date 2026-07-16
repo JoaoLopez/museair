@@ -1,3 +1,19 @@
+1. To install Rust:
+
+```bash
+curl https://sh.rustup.rs -sSf | sh
+```
+
+2. To compile the **.so** library:
+```bash
+cargo build --release
+```
+
+The compiled **libmuseair.so** will be available on **target/release/libmuseair.so**
+
+---
+
+
 # <img src="MuseAir-icon-light.png" style="height:1em" /> MuseAir
 
 [![](https://img.shields.io/crates/v/museair)](https://crates.io/crates/museair)

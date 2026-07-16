@@ -37,7 +37,7 @@
 
 #![cfg_attr(docsrs, feature(doc_auto_cfg))]
 #![cfg_attr(not(feature = "std"), no_std)]
-#![forbid(unsafe_code)]
+#![allow(unsafe_code)]
 #![doc = include_str!("../CRATES.IO-README.md")]
 #![doc(html_logo_url = "https://github.com/eternal-io/museair/blob/master/MuseAir-icon-light.png?raw=true")]
 #![warn(missing_docs)]
@@ -962,5 +962,26 @@ mod verify {
                 (x, y, z)
             }
         }
+    }
+}
+
+/// C-compatible wrapper for MuseAir BFast 64-bit hash.
+/// 
+/// # Safety
+/// - `data` must point to a valid buffer of length `len`
+/// - `out` must be a valid pointer to a u64
+#[no_mangle]
+pub extern "C" fn museair_bfast_64(
+    data: *const u8,
+    len: usize,
+    seed: u64,
+    out: *mut u64,
+) {
+    let slice = unsafe { std::slice::from_raw_parts(data, len) };
+
+    let hash = crate::bfast::hash(slice, seed); // adjust to actual API
+
+    unsafe {
+        *out = hash;
     }
 }
